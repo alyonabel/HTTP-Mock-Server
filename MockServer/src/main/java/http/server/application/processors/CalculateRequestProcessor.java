@@ -14,7 +14,7 @@ import java.io.OutputStream;
 public class CalculateRequestProcessor implements RequestProcessor {
 
     private static final Logger logger =
-            LogManager.getLogger(HttpServer.class);
+            LogManager.getLogger(CalculateRequestProcessor.class);
 
     //calculate?a=10&b=12
     @Override

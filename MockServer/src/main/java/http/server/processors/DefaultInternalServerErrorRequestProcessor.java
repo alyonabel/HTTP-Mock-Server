@@ -14,7 +14,7 @@ public class DefaultInternalServerErrorRequestProcessor implements RequestProces
                 500,
                 "Internal Server Error",
                 "text/html",
-                "<html><body><h1>Page not found</h1></body></html>"
+                "<html><body><h1>Internal Server Error</h1></body></html>"
         );
         httpResponse.send(outputStream);
     }

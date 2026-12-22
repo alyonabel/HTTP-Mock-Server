@@ -15,7 +15,7 @@ public class HttpRequest {
     private Map<String, String> params;
 
     private static final Logger logger =
-            LogManager.getLogger(HttpServer.class);
+            LogManager.getLogger(HttpRequest.class);
 
     public boolean containsParameter(String key) {
         return params.containsKey(key);

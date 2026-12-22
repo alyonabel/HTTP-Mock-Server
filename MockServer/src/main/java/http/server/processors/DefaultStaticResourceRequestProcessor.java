@@ -12,7 +12,7 @@ public class DefaultStaticResourceRequestProcessor implements RequestProcessor {
     @Override
     public void process(HttpRequest httpRequest, OutputStream outputStream) throws IOException {
         String filename = httpRequest.getUri().substring(1);
-        byte[] buffer = Files.readAllBytes(Path.of("Homeworks", "static", filename));
+        byte[] buffer = Files.readAllBytes(Path.of( "static", filename));
 
         String response = "" + "HTTP/1.1 200 OK\r\n" + "Content-Length: " + buffer.length + "\r\n"+ "\r\n";
         outputStream.write(response.getBytes(StandardCharsets.UTF_8));

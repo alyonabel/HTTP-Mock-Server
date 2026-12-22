@@ -25,7 +25,7 @@ public class Dispatcher {
     private Map<String, RequestProcessor> router;
 
     private static final Logger logger =
-            LogManager.getLogger(HttpServer.class);
+            LogManager.getLogger(Dispatcher.class);
 
     public Dispatcher() {
         this.router = new HashMap<>();
@@ -38,7 +38,7 @@ public class Dispatcher {
 
     public void execute(HttpRequest httpRequest, OutputStream outputStream) {
         try {
-            if (Files.exists(Path.of("Homeworks", "static", httpRequest.getUri().substring(1)))) {
+            if (Files.exists(Path.of("static", httpRequest.getUri().substring(1)))) {
                 defaultStaticResourceProcessor.process(httpRequest, outputStream);
                 return;
             }
@@ -53,7 +53,7 @@ public class Dispatcher {
         } catch (BadRequestException e) {
             logger.warn("Некорректный запрос: {}", e.getMessage());
             String response = "" + "HTTP/1.1 400 Bad request\r\n" + "Content-Type: text/html;charset=utf-8\r\n" +
-                    "\r\n" + "<html><body><h1>" + e.getMessage() + "</h1><h2>Demo course Java Developer</h2></body></html>";
+                    "\r\n" + "<html><body><h1>" + e.getMessage() + "</h1><h2>HTTP-Mock-Server</h2></body></html>";
             try {
                 outputStream.write(response.getBytes(StandardCharsets.UTF_8));
             } catch (IOException ex) {

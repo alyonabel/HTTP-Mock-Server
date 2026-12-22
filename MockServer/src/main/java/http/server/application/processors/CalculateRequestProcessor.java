@@ -44,7 +44,7 @@ public class CalculateRequestProcessor implements RequestProcessor {
                 200,
                 "OK",
                 "text/html",
-                "<html><body><h1>" + result + "</h1><h2>Demo course Java Developer</h2></body></html>"
+                "<html><body><h1>" + result + "</h1><h2>HTTP MockServer/h2></body></html>"
         );
 
         httpResponse.send(outputStream);
